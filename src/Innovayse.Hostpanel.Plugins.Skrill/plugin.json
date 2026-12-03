@@ -1,0 +1,71 @@
+{
+  "manifestVersion": 2,
+  "id": "skrill",
+  "name": "Skrill",
+  "version": "1.0.0",
+  "author": "Innovayse",
+  "description": "Accept payments through Skrill Quick Checkout with a secure redirect.",
+  "type": "Payment",
+  "category": "Payments",
+  "entryPoint": "Innovayse.Hostpanel.Plugins.Skrill.SkrillPaymentPlugin",
+  "sdkVersion": "1.0",
+  "sdkPackageVersion": "3.19.0",
+  "minHostVersion": "0.12.0",
+  "license": "Proprietary",
+  "permissions": [],
+  "documentationUrl": "https://github.com/innovayse/hostpanel-skrill#readme",
+  "supportUrl": "https://github.com/innovayse/hostpanel-skrill/issues",
+  "capabilities": [ "endpoints" ],
+  "settings": [
+    { "key": "merchantEmail", "label": "setting.merchantEmail", "type": "text", "required": true,
+      "description": "setting.merchantEmail.description" },
+    { "key": "secretWord", "label": "setting.secretWord", "type": "secret", "required": true,
+      "description": "setting.secretWord.description" },
+    { "key": "apiPassword", "label": "setting.apiPassword", "type": "secret", "required": true,
+      "description": "setting.apiPassword.description" },
+    { "key": "currency", "label": "setting.currency", "type": "select", "required": true,
+      "options": [
+        { "value": "AED", "label": "AED" }, { "value": "AUD", "label": "AUD" }, { "value": "BHD", "label": "BHD" },
+        { "value": "BRL", "label": "BRL" }, { "value": "CAD", "label": "CAD" }, { "value": "CHF", "label": "CHF" },
+        { "value": "COP", "label": "COP" }, { "value": "CZK", "label": "CZK" }, { "value": "DKK", "label": "DKK" },
+        { "value": "EUR", "label": "EUR" }, { "value": "GBP", "label": "GBP" }, { "value": "HKD", "label": "HKD" },
+        { "value": "HUF", "label": "HUF" }, { "value": "ILS", "label": "ILS" }, { "value": "INR", "label": "INR" },
+        { "value": "ISK", "label": "ISK" }, { "value": "JOD", "label": "JOD" }, { "value": "JPY", "label": "JPY" },
+        { "value": "KES", "label": "KES" }, { "value": "KRW", "label": "KRW" }, { "value": "KWD", "label": "KWD" },
+        { "value": "MAD", "label": "MAD" }, { "value": "MXN", "label": "MXN" }, { "value": "MYR", "label": "MYR" },
+        { "value": "NOK", "label": "NOK" }, { "value": "NZD", "label": "NZD" }, { "value": "OMR", "label": "OMR" },
+        { "value": "PEN", "label": "PEN" }, { "value": "PHP", "label": "PHP" }, { "value": "PLN", "label": "PLN" },
+        { "value": "QAR", "label": "QAR" }, { "value": "RON", "label": "RON" }, { "value": "RSD", "label": "RSD" },
+        { "value": "RUB", "label": "RUB" }, { "value": "SAR", "label": "SAR" }, { "value": "SEK", "label": "SEK" },
+        { "value": "SGD", "label": "SGD" }, { "value": "THB", "label": "THB" }, { "value": "TND", "label": "TND" },
+        { "value": "TRY", "label": "TRY" }, { "value": "TWD", "label": "TWD" }, { "value": "USD", "label": "USD" },
+        { "value": "ZAR", "label": "ZAR" }
+      ] },
+    { "key": "merchantId", "label": "setting.merchantId", "type": "text", "required": false,
+      "description": "setting.merchantId.description" },
+    { "key": "signature", "label": "setting.signature", "type": "select", "required": false, "default": "md5",
+      "options": [ { "value": "md5", "label": "md5sig" }, { "value": "sha256", "label": "sha2sig" } ] }
+  ],
+  "locales": {
+    "en": {
+      "setting.merchantEmail": "Merchant account e-mail",
+      "setting.merchantEmail.description": "The e-mail address of the Skrill merchant account that receives the payments (pay_to_email).",
+      "setting.secretWord": "Secret word",
+      "setting.secretWord.description": "The secret word from Settings > Developer Settings in the Skrill account. It signs the status notifications.",
+      "setting.apiPassword": "API/MQI password",
+      "setting.apiPassword.description": "The API/MQI password from Developer Settings. It reads payment status and sends refunds.",
+      "setting.currency": "Account currency",
+      "setting.currency.description": "The one currency this gateway charges in. Only currencies Skrill Quick Checkout lists are offered.",
+      "setting.merchantId": "Merchant id (optional)",
+      "setting.merchantId.description": "When set, a status notification from another merchant id is refused.",
+      "setting.signature": "Notification signature",
+      "setting.signature.description": "Use sha2sig only after Skrill merchant services enabled it for the account."
+    }
+  },
+  "api": {
+    "callbacks": [
+      { "method": "post", "path": "/status" }
+    ]
+  },
+  "changelog": "First release: Quick Checkout redirect, status query, full and partial refunds, signed status notifications."
+}
