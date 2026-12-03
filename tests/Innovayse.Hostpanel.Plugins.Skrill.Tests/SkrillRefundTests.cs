@@ -129,7 +129,7 @@ public sealed class SkrillRefundTests : IAsyncLifetime
 
         await plugin.RefundAsync(new RefundInstruction(SkrillFixtures.OrderNumber, 1250, "refund-2", 0), CancellationToken.None);
 
-        WebUtility.UrlDecode(_server.Requests[0].Body).Should().EndWith("amount=12.5");
+        WebUtility.UrlDecode(_server.Requests[0].Body).Should().EndWith("amount=12.50");
     }
 
     [Fact]
