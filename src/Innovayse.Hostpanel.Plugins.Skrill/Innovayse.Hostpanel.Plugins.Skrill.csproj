@@ -19,6 +19,7 @@
     <!-- Provided by the host at run time; referenced for compilation only. -->
     <PackageReference Include="Microsoft.Extensions.Http" ExcludeAssets="runtime" />
     <None Include="plugin.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="assets/icon.svg" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
   <ItemGroup>
